@@ -342,6 +342,23 @@ h3.sub{margin:28px 0 12px;font-size:22px;display:flex;align-items:center;gap:10p
  <p class="note"><span class=pt>Estimativa: as contribuições reais dependem do contrato e da convenção. A taxa de imposto aparece no contracheque e no impots.gouv.fr. Simulador oficial:</span><span class=fr>Estimation : les cotisations réelles dépendent du contrat. Votre taux figure sur la fiche de paie et sur impots.gouv.fr. Simulateur officiel :</span><span class=en>Estimate: real contributions depend on your contract. Your tax rate is on your payslip and impots.gouv.fr. Official simulator:</span> <a href="https://mon-entreprise.urssaf.fr/simulateurs/salaire-brut-net">mon-entreprise.urssaf.fr</a></p>
 </div>
 <div class="tool">
+ <h3><span class=pt>Euro ⇄ Real</span><span class=fr>Euro ⇄ Real</span><span class=en>Euro ⇄ Real</span></h3>
+ <div class="row">
+  <label><span class=pt>Euros (€)</span><span class=fr>Euros (€)</span><span class=en>Euros (€)</span><input type="number" id="fx-eur" min="0" step="1" value="100"></label>
+  <label><span class=pt>Reais (R$)</span><span class=fr>Réais (R$)</span><span class=en>Reais (R$)</span><input type="number" id="fx-brl" min="0" step="1"></label>
+  <label><span class=pt>Câmbio: R$ por 1 €</span><span class=fr>Taux : R$ pour 1 €</span><span class=en>Rate: R$ per €1</span><input type="number" id="fx-rate" min="0" step="0.0001"></label>
+ </div>
+ <p class="note" id="fx-src"></p>
+ <h3 class="sub" style="margin-top:14px"><span class=pt>Comparar uma remessa para o Brasil</span><span class=fr>Comparer un envoi vers le Brésil</span><span class=en>Compare a transfer to Brazil</span></h3>
+ <p class="note"><span class=pt>Peça uma cotação ao serviço (banco, Wise, Remitly, Western Union…) e anote quanto você paga em euros, taxas incluídas, e quanto chega em reais.</span><span class=fr>Demandez un devis au service (banque, Wise, Remitly, Western Union…) et notez ce que vous payez en euros, frais compris, et ce qui arrive en réais.</span><span class=en>Get a quote from the service (bank, Wise, Remitly, Western Union…) and note what you pay in euros, fees included, and what arrives in reais.</span></p>
+ <div class="row">
+  <label><span class=pt>Você paga (€, com taxas)</span><span class=fr>Vous payez (€, frais compris)</span><span class=en>You pay (€, incl. fees)</span><input type="number" id="fx-pay" min="0" step="1" value="200"></label>
+  <label><span class=pt>Chega no Brasil (R$)</span><span class=fr>Reçu au Brésil (R$)</span><span class=en>Arrives in Brazil (R$)</span><input type="number" id="fx-get" min="0" step="1"></label>
+ </div>
+ <div class="res"><div><strong id="fx-eff">—</strong><span class=pt>câmbio real obtido</span><span class=fr>taux réellement obtenu</span><span class=en>rate you really get</span></div><div class="left" id="fx-costbox"><strong id="fx-cost">—</strong><span class=pt>custo escondido (taxas + margem)</span><span class=fr>coût caché (frais + marge)</span><span class=en>hidden cost (fees + margin)</span></div></div>
+ <p class="note"><span class=pt>Regra simples: abaixo de 1 % é muito bom, 1 a 3 % é normal, acima de 3 % procure outro serviço. Compare 2 ou 3 cotações no mesmo dia.</span><span class=fr>Règle simple : moins de 1 % c’est très bien, 1 à 3 % c’est normal, au-delà de 3 % cherchez un autre service. Comparez 2 ou 3 devis le même jour.</span><span class=en>Simple rule: under 1% is very good, 1–3% is normal, above 3% look elsewhere. Compare 2 or 3 quotes on the same day.</span></p>
+</div>
+<div class="tool">
  <h3><span class=pt>Orçamento do mês</span><span class=fr>Budget du mois</span><span class=en>Monthly budget</span></h3>
  <p class="note"><span class=pt>Renda = líquido depois do imposto acima (pode mudar). Despesas: valores de exemplo para uma pessoa em Montpellier, edite à vontade.</span><span class=fr>Revenu = net après impôt ci-dessus (modifiable). Dépenses : exemples pour une personne à Montpellier, modifiez-les.</span><span class=en>Income = net after tax above (editable). Spending: example values for one person in Montpellier, edit freely.</span></p>
  <div class="budget" id="bud"></div>
@@ -871,6 +888,35 @@ if($('t-brut')){
  $('t-brut').value=g('gm-brut','1867');$('t-stat').value=g('gm-stat','0.78');$('t-pas').value=g('gm-pas','0');
  renderBud();['t-brut','t-stat','t-pas'].forEach(id=>$(id).addEventListener('input',calc));calc();
  new MutationObserver(()=>{renderBud();calc()}).observe(root,{attributes:true,attributeFilter:['data-l']});
+}
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement;let st=null;try{st=window.localStorage}catch(e){}
+const g=(k,d)=>{try{const v=st&&st.getItem(k);return v===null?d:v}catch(e){return d}},sv=(k,v)=>{try{st&&st.setItem(k,v)}catch(e){}};
+const L=()=>['pt','fr','en'].includes(root.dataset.l)?root.dataset.l:'pt';
+const nf=(n,d)=>new Intl.NumberFormat(L()==='en'?'en-GB':L()==='fr'?'fr-FR':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+let src={k:'def',d:'09/11/2026'};
+const TX={def:['Valor de referência (BCE, {d}). Atualize se quiser.','Valeur de référence (BCE, {d}). Modifiable.','Reference value (ECB, {d}). Editable.'],live:['Câmbio oficial do BCE de {d}, carregado automaticamente. Os bancos aplicam um câmbio um pouco pior.','Taux officiel BCE du {d}, chargé automatiquement. Les banques appliquent un taux un peu moins bon.','Official ECB rate of {d}, loaded automatically. Banks apply a slightly worse rate.'],man:['Câmbio digitado por você.','Taux saisi par vous.','Rate entered by you.']};
+const R=()=>parseFloat($('fx-rate').value)||0;
+function showSrc(){$('fx-src').textContent=TX[src.k][['pt','fr','en'].indexOf(L())].replace('{d}',src.d)}
+function fromE(){const e=parseFloat($('fx-eur').value)||0;$('fx-brl').value=(e*R()).toFixed(2)}
+function fromB(){const b=parseFloat($('fx-brl').value)||0,r=R();$('fx-eur').value=r?(b/r).toFixed(2):''}
+function cmp(){const p=parseFloat($('fx-pay').value)||0,gt=parseFloat($('fx-get').value)||0,r=R();
+ if(p>0&&gt>0&&r>0){const eff=gt/p,c=(1-eff/r)*100;$('fx-eff').textContent=nf(eff,3)+' R$';$('fx-cost').textContent=nf(c,1)+' %';$('fx-costbox').classList.toggle('neg',c>3)}
+ else{$('fx-eff').textContent='—';$('fx-cost').textContent='—';$('fx-costbox').classList.remove('neg')}
+ sv('gm-fxpay',$('fx-pay').value);sv('gm-fxget',$('fx-get').value)}
+function setRate(r,k,d){$('fx-rate').value=(+r).toFixed(4);src={k,d};showSrc();fromE();cmp()}
+if($('fx-rate')){
+ $('fx-pay').value=g('gm-fxpay','200');$('fx-get').value=g('gm-fxget','');
+ const man=g('gm-fxman','');if(man){setRate(man,'man','')}else{setRate(6.1748,'def','09/11/2026')}
+ $('fx-eur').addEventListener('input',fromE);$('fx-brl').addEventListener('input',fromB);
+ $('fx-rate').addEventListener('input',()=>{sv('gm-fxman',$('fx-rate').value);src={k:'man',d:''};showSrc();fromE();cmp()});
+ ['fx-pay','fx-get'].forEach(id=>$(id).addEventListener('input',cmp));
+ new MutationObserver(()=>{showSrc();cmp()}).observe(root,{attributes:true,attributeFilter:['data-l']});
+ if(!man){const u=['https://api.frankfurter.dev/v1/latest?base=EUR&symbols=BRL','https://api.frankfurter.app/latest?from=EUR&to=BRL'];
+  (async()=>{for(const x of u){try{const r=await fetch(x);if(!r.ok)continue;const j=await r.json();const v=j&&j.rates&&j.rates.BRL;if(v>0){const [y,m,d]=String(j.date).split('-');setRate(v,'live',d+'/'+m+'/'+y);return}}catch(e){}}})()}
 }
 }
 </script>
