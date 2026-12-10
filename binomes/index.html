@@ -46,7 +46,6 @@ h2{font-size:22px;margin-bottom:12px}
     <button type="button" id="m-list" role="radio" aria-checked="true">Liste complète</button>
     <button type="button" id="m-live" role="radio" aria-checked="false">Un binôme à la fois</button>
   </div>
-  <p class="mdesc" id="mdesc"></p>
 </header>
 
 <main class="box">
@@ -219,7 +218,6 @@ function setMode(m){
   $('live').hidden=m!=='live';$('listv').hidden=m==='live';
   document.body.classList.toggle('livemode',m==='live');
   $('m-list').setAttribute('aria-checked',m==='list');$('m-live').setAttribute('aria-checked',m==='live');
-  $('mdesc').textContent=m==='live'?'Un seul passage affiché à la fois, dans l\'ordre de la liste tirée. Touches ← et → du clavier possibles.':'Tous les binômes et l\'ordre de passage s\'affichent d\'un coup.';
   if(m==='live')renderLive();
   save();
 }
