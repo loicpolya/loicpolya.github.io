@@ -44,7 +44,7 @@ h2{font-size:22px;margin-bottom:12px}
   <h1>Binômes et ordre de passage</h1>
   <div class="modes" role="radiogroup" aria-label="Mode de tirage">
     <button type="button" id="m-list" role="radio" aria-checked="true">Liste complète</button>
-    <button type="button" id="m-live" role="radio" aria-checked="false">Un binôme à la fois</button>
+    <button type="button" id="m-live" role="radio" aria-checked="false">Visualiser un binôme à la fois</button>
   </div>
 </header>
 
@@ -145,7 +145,7 @@ ol.res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   <div class="head">
     <h2 id="t-out" style="margin:0">2. Ordre de passage</h2>
     <div class="acts" id="acts" hidden>
-      <button class="btn" id="toLive" type="button">Mode binôme par binôme</button>
+      <button class="btn" id="toLive" type="button">Visualiser un binôme à la fois</button>
       <button class="btn" id="copy" type="button">Copier la liste</button>
       <button class="btn" id="again" type="button">Nouveau tirage</button>
     </div>
@@ -213,7 +213,7 @@ function save(){
   try{localStorage.setItem(DKEY,JSON.stringify({g:last?last.map(g=>({m:g.slice(),t:g.twice||null})):null,idx,at:drawnAt?drawnAt.getTime():null,mode}))}catch(e){}
 }
 function setMode(m){
-  if(m==='live'&&!last){toast.textContent='Générez d\'abord la liste complète, puis passez en mode binôme par binôme.';m='list'}
+  if(m==='live'&&!last){toast.textContent='Générez d\'abord la liste complète, puis cliquez sur « Visualiser un binôme à la fois ».';m='list'}
   mode=m;
   $('live').hidden=m!=='live';$('listv').hidden=m==='live';
   document.body.classList.toggle('livemode',m==='live');
