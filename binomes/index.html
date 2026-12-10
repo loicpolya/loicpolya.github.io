@@ -42,7 +42,6 @@ h2{font-size:22px;margin-bottom:12px}
 </style>
 <header class="top">
   <h1>Binômes et ordre de passage</h1>
-  <p>Saisissez les prénoms, un par ligne. Deux personnes identiques ne peuvent pas figurer dans la liste&nbsp;: la page vous prévient et bloque le tirage tant qu'un doublon subsiste.</p>
   <div class="modes" role="radiogroup" aria-label="Mode de tirage">
     <button type="button" id="m-list" role="radio" aria-checked="true">Liste complète</button>
     <button type="button" id="m-live" role="radio" aria-checked="false">Un binôme à la fois</button>
@@ -79,7 +78,7 @@ legend{font-weight:600;margin-bottom:6px;font-size:15px}
   <h2 id="t-in">1. Les participants</h2>
   <label class="l" for="names">Un prénom par ligne</label>
   <textarea id="names" spellcheck="false" placeholder="Camille&#10;Inès&#10;Lucas&#10;Nour&#10;…"></textarea>
-  <div class="meta"><span id="count">0 personne</span><span>Lignes vides ignorées</span></div>
+  <div class="meta"><span id="count">0 personne</span></div>
   <div class="alert" id="alert" role="alert" hidden></div>
   <fieldset id="f-odd">
     <legend>Si le nombre de personnes est impair</legend>
@@ -91,7 +90,6 @@ legend{font-weight:600;margin-bottom:6px;font-size:15px}
   </fieldset>
   <button class="go" id="go" disabled>Générer les binômes et ordres de passage aléatoirement</button>
   <div class="small">
-    <button class="ghost" id="clean" type="button">Nettoyer la liste</button>
     <button class="ghost" id="clear" type="button">Tout effacer</button>
   </div>
 </section>
@@ -264,11 +262,6 @@ $('copy').addEventListener('click',async()=>{
     let ok=false;try{ok=document.execCommand('copy')}catch(_){}
     t.remove();toast.textContent=ok?'Liste copiée dans le presse-papiers.':'Copie impossible ici : sélectionnez la liste à la main.';
   }
-});
-$('clean').addEventListener('click',()=>{
-  const seen=new Set(),keep=[];
-  parse().forEach(n=>{const k=norm(n);if(!seen.has(k)){seen.add(k);keep.push(n)}});
-  ta.value=keep.join('\n');check();toast.textContent='Lignes vides et doublons retirés (première occurrence conservée).';
 });
 $('clear').addEventListener('click',()=>{
   ta.value='';last=null;idx=0;drawnAt=null;acts.hidden=true;stamp.textContent='';toast.textContent='';
