@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiolia, centre d’audition en projet</title>
+<meta name="description" content="Audiolia prépare un centre d’audition indépendant : écoute, mesure précise, prix clairs et suivi dans la durée.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#34101C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2334101C'/%3E%3Cpath d='M54 32A22 22 0 1 0 32 53A17 17 0 0 0 48 36A14 14 0 1 0 34 46A10 10 0 0 0 42 36A8 8 0 1 0 34 40' fill='none' stroke='%23DCC7A3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Ysabeau;src:url(fonts/ysabeau.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--laque:#34101C;--laque2:#4A1A2A;--porcelaine:#EEF1F1;--nacre:#F8FAFA;--champagne:#DCC7A3;--encre:#2A1219;--titane:#5C5F66;--trait:#C9CFD1;--marge:clamp(1.25rem,5vw,5.5rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.1875rem/1.6 Atkinson,system-ui,sans-serif;color:var(--encre);background:var(--porcelaine)}
+h1,h2,h3,.voix{font-family:Ysabeau,Optima,Candara,sans-serif;font-weight:300;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.25rem);letter-spacing:-.012em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--champagne);outline-offset:4px;border-radius:2px}
+.clair :focus-visible{outline-color:var(--laque)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:1rem;top:-5rem;background:var(--nacre);color:var(--encre);padding:.75rem 1.25rem;z-index:9}.saut:focus{top:1rem}
+
+/* ouverture */
+.laque{background:var(--laque);color:var(--nacre)}
+.avis{background:var(--champagne);color:var(--encre);padding:.6rem var(--marge);font-size:1rem;line-height:1.45}
+.tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 2.5rem;padding:1.5rem var(--marge)}
+.marque{display:flex;align-items:center;gap:.7rem;font:400 1.9rem/1 Ysabeau,Optima,sans-serif;letter-spacing:.02em;text-decoration:none}
+.marque svg{width:2.1rem;height:2.1rem}
+.tete ul{display:flex;flex-wrap:wrap;gap:.25rem 1.9rem;list-style:none;padding:0;font-size:1.0625rem}
+.tete li a{display:inline-block;padding:.5rem 0;text-decoration:none}.tete li a:hover{text-decoration:underline}
+.ouverture{padding:clamp(1.5rem,4vh,3.5rem) var(--marge) clamp(3rem,7vh,5.5rem)}
+.voix{font-size:clamp(2.9rem,9.1vw,9.5rem);font-weight:250;line-height:1.02;letter-spacing:-.02em;margin-left:-.03em}
+.voix .m{display:inline-block;white-space:nowrap}
+.voix i{font-style:normal;will-change:opacity,filter}
+.banc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);margin-top:clamp(2rem,5vh,3.5rem);align-items:start}
+h1{font-size:clamp(1.75rem,2.7vw,2.5rem);line-height:1.2}
+.reglage{margin-top:2rem}
+.reglage label{display:block}
+.reglage output{display:block;font:300 1.75rem/1.25 Ysabeau,Optima,sans-serif;color:var(--champagne);margin-top:.15rem;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:3rem;background:none;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--champagne)}
+input[type=range]::-moz-range-track{height:1px;background:var(--champagne)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2rem;height:2rem;margin-top:-1rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF9EC,var(--champagne) 55%,#A98F66);border:0;box-shadow:0 0 0 5px var(--laque)}
+input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF9EC,var(--champagne) 55%,#A98F66);border:0;box-shadow:0 0 0 5px var(--laque)}
+.coche{display:flex!important;gap:.8rem;align-items:center;min-height:3rem;cursor:pointer}
+.coche input{appearance:none;-webkit-appearance:none;flex:none;width:1.6rem;height:1.6rem;border:1px solid var(--champagne);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.coche input:checked::after{content:"";width:.9rem;height:.9rem;border-radius:50%;background:var(--champagne)}
+.note{font-size:1rem;color:#DCCDD1;margin-top:.75rem;max-width:34rem}
+.reglage .effet{min-height:5em;margin-top:.5rem;max-width:34rem}
+.courbe{width:100%;height:auto;display:block;overflow:visible}
+.courbe text{font-family:Atkinson,sans-serif;fill:#DCCDD1;font-size:14px}
+.courbe .son{font:400 21px Ysabeau,Optima,sans-serif;fill:var(--nacre);transition:opacity .2s}
+
+/* corps */
+section.clair,section.bande{padding:clamp(4.5rem,11vw,9rem) var(--marge)}
+.tete-s{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.tete-s p{max-width:34rem}
+.etapes{list-style:none;padding:0;border-top:1px solid var(--trait)}
+.etapes li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:.5rem clamp(1.5rem,4vw,4rem);padding:1.9rem 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.etapes h3{font-size:clamp(1.75rem,2.6vw,2.4rem)}
+.etapes span{color:var(--titane)}
+.cochlee{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.cochlee svg{width:100%;height:auto;display:block}
+.cochlee h2{margin-bottom:1.5rem}
+.touches{display:grid;margin:1.75rem 0 1rem;border-top:1px solid #6B3A4A}
+.touches button{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #6B3A4A;padding:.6rem .25rem;min-height:2.9rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.touches button:hover,.touches button[aria-pressed=true]{color:var(--champagne)}
+.touches button[aria-pressed=true]{background:var(--laque2)}
+.outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,4vw,4rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:2.5rem;border-top:1px solid #6B3A4A}
+.outils h3{font-size:1.7rem;margin-bottom:.6rem;color:var(--champagne)}
+.promesses{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
+.promesses h2{position:sticky;top:2rem;align-self:start}
+.promesses dl>div{padding:0 0 2.4rem}
+.promesses dt{font:300 clamp(1.7rem,2.9vw,2.6rem)/1.18 Ysabeau,Optima,sans-serif;text-wrap:balance}
+.promesses dd{margin:.6rem 0 0;color:var(--titane);max-width:36rem}
+.droits{background:var(--nacre)}
+.droits table{width:100%;border-collapse:collapse}
+.droits th,.droits td{text-align:left;vertical-align:baseline;padding:1.15rem 1.5rem 1.15rem 0;border-top:1px solid var(--trait)}
+.droits th{font-weight:400;width:30%}
+.droits td:nth-child(2){font:300 clamp(1.5rem,2.2vw,2rem)/1.2 Ysabeau,Optima,sans-serif;width:28%;font-variant-numeric:lining-nums}
+.source{font-size:1rem;color:var(--titane);margin-top:1.75rem;max-width:46rem}
+.fondateur{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.fondateur img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block}
+.fondateur h2{margin-bottom:1.5rem}.fondateur p+p{margin-top:1rem}.fondateur p{max-width:38rem}
+.contact h2{max-width:16ch}
+.contact .lien{display:inline-block;margin:2rem 0 1rem;padding:.95rem 1.9rem;background:var(--champagne);color:var(--encre);text-decoration:none;border-radius:99px}
+.contact .lien:hover{background:var(--nacre)}
+.contact p{max-width:36rem;margin-top:1.25rem}
+footer{padding:2.5rem var(--marge) 3rem;border-top:1px solid #6B3A4A;font-size:1rem;color:#DCCDD1}
+footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details p{max-width:46rem;margin-top:.6rem}
+@media(max-width:900px){.banc,.tete-s,.cochlee,.promesses,.fondateur,.outils{grid-template-columns:minmax(0,1fr)}.promesses h2{position:static}.etapes li{grid-template-columns:minmax(0,1fr)}.fondateur img{max-width:22rem}.voix{font-size:clamp(2.9rem,14vw,6rem)}.courbe text{font-size:19px}.courbe .son{font-size:27px}}
+@media(max-width:640px){body{font-size:1.125rem}.tete ul{gap:0 1.25rem;font-size:1rem}.droits tr{display:block;border-top:1px solid var(--trait);padding:1rem 0}.droits th,.droits td{display:block;width:auto!important;border:0;padding:.15rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.courbe .son{transition:none}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="laque">
+  <p class="avis">Audiolia est un centre en projet. Il ouvrira une fois le diplôme d’État de son fondateur obtenu ; aucun rendez-vous n’est proposé pour l’instant.</p>
+  <header class="tete">
+    <a class="marque" href="#contenu"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
+    <nav aria-label="Navigation principale"><ul>
+      <li><a href="#parcours">Le parcours</a></li><li><a href="#technique">La technique</a></li><li><a href="#engagements">Nos engagements</a></li><li><a href="#droits">Vos droits</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+  <main id="contenu">
+  <div class="ouverture">
+    <p class="voix"><span class="sr">« Tu viens chercher les fraises avec moi ? »</span><span id="phrase" aria-hidden="true"></span></p>
+    <div class="banc">
+      <div>
+        <h1>Quand l’audition baisse avec l’âge, les consonnes s’effacent souvent les premières. On entend encore, mais on ne comprend plus.</h1>
+        <div class="reglage">
+          <label for="perte">Faites varier la perte auditive</label>
+          <input type="range" id="perte" min="0" max="100" value="55">
+          <output id="etat" for="perte"></output>
+          <label class="coche"><input type="checkbox" id="aide">Avec une aide auditive bien réglée</label>
+          <p class="effet" id="effet"></p>
+        </div>
+      </div>
+      <div>
+        <svg class="courbe" id="courbe" viewBox="0 0 640 430" role="img" aria-label="Audiogramme simplifié : la courbe descend dans les aigus et les sons de la parole situés au-dessus d’elle cessent d’être perçus."></svg>
+        <p class="note">Les sons placés au-dessus de la courbe ne sont plus perçus. Cette illustration est simplifiée : elle ne remplace pas un examen.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="clair" id="parcours">
+  <div class="tete-s"><h2>Un appareil se choisit après vous avoir écouté</h2><p>Voici le parcours que nous préparons. Il commence par votre vie quotidienne et ne s’arrête pas le jour de l’achat.</p></div>
+  <ol class="etapes">
+    <li><span>Avant de venir</span><h3>Voir un médecin</h3><p>L’ORL ou le médecin formé à l’audition examine vos oreilles et rédige l’ordonnance. Sans elle, pas d’appareillage.</p></li>
+    <li><span>Premier rendez-vous</span><h3>Raconter</h3><p>Le repas de famille, le téléphone, la réunion : nous notons les situations qui comptent pour vous. Un proche est le bienvenu.</p></li>
+    <li><span>Le même jour</span><h3>Mesurer</h3><p>Les sons, puis les mots, dans le calme et dans le bruit. Vous repartez avec des résultats expliqués et un devis gratuit.</p></li>
+    <li><span>Pendant 30 jours au moins</span><h3>Essayer chez vous</h3><p>Vous portez l’appareil dans vos vraies situations. Nous ajustons le réglage, et vous décidez ensuite.</p></li>
+    <li><span>Aux 3<sup>e</sup>, 6<sup>e</sup> et 12<sup>e</sup> mois</span><h3>Ajuster</h3><p>Le cerveau a besoin de temps pour se réhabituer aux sons. Le réglage évolue avec lui.</p></li>
+    <li><span>Les années suivantes</span><h3>Rester à vos côtés</h3><p>Deux visites par an, pour vérifier votre audition, entretenir l’appareil et l’adapter à ce qui change.</p></li>
+  </ol>
+</section>
+
+<section class="laque bande" id="technique">
+  <div class="cochlee">
+    <svg id="spirale" viewBox="0 0 600 600" role="img" aria-label="Dessin de la cochlée, enroulée sur deux tours et demi. Les aigus sont perçus à l’entrée, les graves au centre."></svg>
+    <div>
+      <h2>Chaque son a sa place dans l’oreille</h2>
+      <p>La cochlée est une spirale de la taille d’un petit pois. Les aigus sont captés à l’entrée, les graves tout au centre. Un bon réglage se fait donc fréquence par fréquence.</p>
+      <div class="touches" id="touches" role="group" aria-label="Écouter une fréquence"></div>
+      <p class="note">Touchez une ligne pour entendre le son, à faible volume. Ce n’est pas un test d’audition.</p>
+    </div>
+  </div>
+  <div class="outils">
+    <div><h3>Mesurer dans l’oreille</h3><p>Une sonde très fine vérifie le son réellement reçu près du tympan. Le réglage s’appuie sur votre oreille, pas sur une moyenne.</p></div>
+    <div><h3>Tester dans le bruit</h3><p>C’est là que la gêne apparaît. Comparer la compréhension avec et sans appareil montre ce qu’il apporte vraiment.</p></div>
+    <div><h3>Travailler avec l’hôpital</h3><p>À terme, nous souhaitons aussi suivre les porteurs d’implant cochléaire, en lien avec les équipes ORL.</p></div>
+  </div>
+</section>
+
+<section class="clair" id="engagements">
+  <div class="promesses">
+    <h2>Ce à quoi nous nous engageons</h2>
+    <dl>
+      <div><dt>Notre métier est un savoir-faire. L’appareil n’en est que le support.</dt><dd>Nous parlerons d’abord de vos besoins, et des marques seulement ensuite.</dd></div>
+      <div><dt>Pas de promotions sur votre santé.</dt><dd>Une aide auditive est un dispositif médical. Le prix doit être juste toute l’année.</dd></div>
+      <div><dt>Un devis gratuit, fait pour être comparé.</dt><dd>Emportez-le, montrez-le à un confrère, prenez votre temps.</dd></div>
+      <div><dt>Le médecin prescrit, vous choisissez.</dt><dd>Aucun fabricant ne doit peser sur le conseil que vous recevez.</dd></div>
+      <div><dt>Dire quand un appareil n’est pas la réponse.</dt><dd>Si un avis médical est nécessaire, nous vous orienterons avant toute autre chose.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="clair droits" id="droits">
+  <div class="tete-s"><h2>Vos droits, partout en France</h2><p>Ces règles s’appliquent chez tous les audioprothésistes. Les connaître vous aide à comparer.</p></div>
+  <table>
+    <tbody>
+    <tr><th scope="row">Devis</th><td>Gratuit</td><td>Remis avant tout achat, avec au moins une offre 100 % Santé pour chaque oreille à appareiller.</td></tr>
+    <tr><th scope="row">Essai</th><td>30 jours minimum</td><td>Avant l’achat, dans votre vie de tous les jours.</td></tr>
+    <tr><th scope="row">Offre 100 % Santé</th><td>0 € à votre charge</td><td>Avec une complémentaire santé responsable ou la Complémentaire santé solidaire. À partir de 20 ans, le prix est plafonné à 950 € par oreille.</td></tr>
+    <tr><th scope="row">Garantie</th><td>4 ans</td><td>La durée est la même pour toutes les aides auditives.</td></tr>
+    <tr><th scope="row">Renouvellement</th><td>Tous les 4 ans</td><td>C’est le délai minimum avant une nouvelle prise en charge.</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Règles vérifiées en décembre 2026. Sources : <a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/aides-auditives-audioprotheses-informations-claires-et-devis">DGCCRF, fiche sur les aides auditives</a> et <a href="https://www.groupama.fr/mutuelle-sante/remboursement/audiologie/appareil-auditif/">Groupama, plafonds de remboursement</a>.</p>
+</section>
+
+<section class="clair" id="fondateur">
+  <div class="fondateur">
+    <img src="fondateur.jpg" width="560" height="560" alt="Portrait de Loïc Polya-Somogyi" loading="lazy">
+    <div>
+      <h2>De l’aéronautique à l’audition</h2>
+      <p>Loïc Polya-Somogyi a passé dix ans dans l’ingénierie aéronautique, un métier où l’on mesure, vérifie et documente avant d’affirmer.</p>
+      <p>Il prépare aujourd’hui le diplôme d’État d’audioprothésiste à l’Université de Montpellier. Ses stages l’ont mené au service ORL du CHU Purpan, auprès de patients implantés, puis en cabinet et en gériatrie.</p>
+      <p>Audiolia est le centre qu’il veut ouvrir ensuite : la rigueur d’un ingénieur, au service d’une conversation retrouvée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="laque bande contact" id="contact">
+  <h2>Parlons du centre que vous aimeriez trouver</h2>
+  <p>Vous êtes concerné par une perte auditive, médecin, orthophoniste ou audioprothésiste ? Votre avis peut encore changer le projet.</p>
+  <a class="lien" href="mailto:loicpolya@gmail.com?subject=Audiolia">Écrire à Loïc</a>
+  <p class="note">loicpolya@gmail.com. N’envoyez pas de document médical par e-mail. Si votre audition baisse brutalement, consultez un médecin en urgence.</p>
+</section>
+</main>
+<footer class="laque">
+  <details><summary>Mentions légales et données personnelles</summary>
+    <p>Éditeur et responsable de la publication : Loïc Polya-Somogyi, à titre personnel, loicpolya@gmail.com. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <p>Ce site ne dépose aucun cookie et ne mesure pas votre visite. Comme tout hébergeur, GitHub peut enregistrer l’adresse IP des visiteurs pour la sécurité du service.</p>
+    <p>Les informations présentées ne remplacent pas l’avis d’un professionnel de santé.</p>
+  </details>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.getElementById(s),NS="http://www.w3.org/2000/svg";
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
+/* zones usuelles de la parole : [fréquence Hz, niveau dB HL] */
+const Z={u:[350,46],i:[2400,42],a:[900,50],e:[500,48],l:[380,42],m:[260,40],r:[1300,40],v:[4200,24],f:[5600,21],s:[6400,25],ch:[3000,38],k:[2100,33],t:[4000,29]};
+const P=[["T","t"],["u","u"],0,["v","v"],["iens","e"],0,["ch","ch"],["e","e"],["r","r"],["ch","ch"],["er","e"],0,["l","l"],["es","e"],0,["f","f"],["r","r"],["ai","e"],["s","s"],["es","e"],0,["a","a"],["v","v"],["e","e"],["c","k"],0,["m","m"],["oi","a"],["\u00a0?","a"]];
+const ph=$("phrase");let mot=document.createElement("span");mot.className="m";const L=[];
+for(const p of P){if(!p){ph.append(mot," ");mot=document.createElement("span");mot.className="m";continue}const i=document.createElement("i");i.textContent=p[0];mot.append(i);L.push([i,p[1]])}ph.append(mot);
+const F=[250,500,1000,2000,4000,8000],S=[.22,.34,.52,.85,1.18,1.3];
+const seuil=(f,x)=>{const o=Math.log2(Math.min(8000,Math.max(250,f))/250),k=Math.min(4,Math.floor(o)),t=o-k;return 5+x*(S[k]+(S[k+1]-S[k])*t)};
+const gain=(f,x)=>{const h=seuil(f,x)-5;return Math.min(38,h*.52)};
+/* audiogramme */
+const c=$("courbe"),X=f=>62+Math.log2(f/250)*110,Y=d=>40+d*3.0;
+for(const d of [0,20,40,60,80,100,120]){el(c,"line",{x1:62,x2:612,y1:Y(d),y2:Y(d),stroke:"#6B3A4A"});el(c,"text",{x:50,y:Y(d)+5,"text-anchor":"end"},d)}
+for(const f of F){el(c,"line",{x1:X(f),x2:X(f),y1:Y(0),y2:Y(120),stroke:"#6B3A4A"});el(c,"text",{x:X(f),y:24,"text-anchor":"middle"},f.toLocaleString("fr-FR")+(f==8000?" Hz":""))}
+el(c,"text",{x:62,y:422},"Niveau du son en dB : plus on descend, plus il doit être fort");
+const nom={u:"u",i:"i",a:"a",e:"è",l:"l",m:"m",r:"r",v:"v",f:"f",s:"s",ch:"ch",k:"k",t:"t"},T={};
+for(const k in Z)T[k]=el(c,"text",{class:"son",x:X(Math.max(250,Z[k][0])),y:Y(Z[k][1])+7,"text-anchor":"middle"},nom[k]);
+const zone=el(c,"path",{fill:"none",stroke:"#DCC7A3","stroke-width":2.5,"stroke-linejoin":"round"}),pts=F.map(()=>el(c,"circle",{r:6,fill:"#34101C",stroke:"#DCC7A3","stroke-width":2}));
+const nomPerte=p=>p<=20?"Audition normale":p<=40?"Perte légère":p<=70?"Perte moyenne":p<=90?"Perte sévère":"Perte profonde";
+const R=$("perte"),A=$("aide");
+function maj(){const x=+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(aide?gain(f,x):0)),vis={};
+ for(const k in Z){const m=Z[k][1]-th(Z[k][0]);vis[k]=Math.max(0,Math.min(1,.5+m/14));T[k].style.opacity=.16+.84*vis[k]}
+ for(const [i,k] of L){const v=vis[k];i.style.opacity=.05+.95*v;i.style.filter=v<.98?`blur(${((1-v)*.055).toFixed(3)}em)`:"none"}
+ let d="";for(let o=0;o<=5.001;o+=.1){const f=250*2**o;d+=(d?"L":"M")+X(f).toFixed(1)+" "+Y(th(f)).toFixed(1)}zone.setAttribute("d",d);
+ F.forEach((f,n)=>{pts[n].setAttribute("cx",X(f));pts[n].setAttribute("cy",Y(th(f)))});
+ const moy=Math.round([500,1000,2000,4000].reduce((s,f)=>s+Math.min(112,seuil(f,x)),0)/4),t=`${nomPerte(moy)} : ${moy} dB`;
+ $("etat").textContent=t;R.setAttribute("aria-valuetext",t);
+ $("effet").textContent=aide?"L’appareil rend audible une partie des sons perdus, rarement tous. Le cerveau doit ensuite réapprendre à s’en servir : c’est le rôle du suivi.":moy<=20?"Toute la phrase est perçue.":moy<=40?"Les sons les plus fins commencent à manquer. On devine le reste.":moy<=70?"La voix est là, mais la phrase demande un effort constant.":"Sans aide, il ne reste que des fragments."}
+let vie=0;const stop=()=>{cancelAnimationFrame(vie);vie=0};
+R.addEventListener("input",()=>{stop();maj()});R.addEventListener("pointerdown",stop);A.addEventListener("change",()=>{stop();maj()});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const but=55;let t0;R.value=0;maj();const pas=t=>{t0??=t+900;const p=Math.max(0,Math.min(1,(t-t0)/2600));R.value=but*(p*p*(3-2*p));maj();if(p<1)vie=requestAnimationFrame(pas)};vie=requestAnimationFrame(pas)}else maj();
+/* cochlée : position des fréquences selon Greenwood (1990) */
+const sp=$("spirale"),TR=2.6*2*Math.PI,N=900,C=[],b=.105,cx=292,cy=318;let len=0;
+for(let i=0;i<=N;i++){const a=i/N*TR,r=262*Math.exp(-b*a)-12*i/N,p=[cx+r*Math.cos(a+.25),cy-r*Math.sin(a+.25),r];if(i)len+=Math.hypot(p[0]-C[i-1][0],p[1]-C[i-1][1]);p[3]=len;C.push(p)}
+const bord=s=>C.map((p,i)=>{const e=s*(19-11*i/N),q=(p[2]+e)/p[2];return(i?"L":"M")+(cx+(p[0]-cx)*q).toFixed(1)+" "+(cy+(p[1]-cy)*q).toFixed(1)}).join("");
+for(const s of [-1,-.33,.33,1])el(sp,"path",{d:bord(s),fill:"none",stroke:"#DCC7A3","stroke-width":Math.abs(s)==1?1.8:.7,opacity:Math.abs(s)==1?1:.55});
+for(let k=0;k<=110;k++){const i=Math.round(k/110*N),p=C[i],e=19-11*i/N;el(sp,"line",{x1:cx+(p[0]-cx)*(1-e/p[2]),y1:cy+(p[1]-cy)*(1-e/p[2]),x2:cx+(p[0]-cx)*(1+e/p[2]),y2:cy+(p[1]-cy)*(1+e/p[2]),stroke:"#DCC7A3","stroke-width":.6,opacity:.45})}
+const place=f=>{const x=Math.log10(f/165.4+.88)/2.1,l=(1-x)*len;return C.find(p=>p[3]>=l)||C[N]};
+const halo=el(sp,"circle",{r:26,fill:"#DCC7A3",opacity:0}),point=el(sp,"circle",{r:9,fill:"#F8FAFA",opacity:0});
+const SONS=[[8000,"le « s », le « f »"],[4000,"le « t », le « ch »"],[2000,"le « k », le « g »"],[1000,"la voyelle « a »"],[500,"le corps des voyelles"],[250,"la hauteur de la voix"],[125,"une voix d’homme très grave"]];
+let ctx;const montre=(b,f)=>{for(const o of $("touches").children)o.setAttribute("aria-pressed",o===b);const p=place(f);for(const o of [halo,point]){o.setAttribute("cx",p[0]);o.setAttribute("cy",p[1])}halo.setAttribute("opacity",.35);point.setAttribute("opacity",1)};
+SONS.forEach(([f,t],n)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<span>${f.toLocaleString("fr-FR")} Hz</span><span>${t}</span>`;$("touches").append(b);
+ b.onclick=()=>{montre(b,f);try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.04,t+.05);g.gain.setValueAtTime(.04,t+.6);g.gain.linearRampToValueAtTime(0,t+.8);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.85)}catch(e){}};if(n==3)montre(b,f)});
+})();
+</script>
+</body>
+</html>
