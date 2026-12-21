@@ -54,6 +54,8 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 .coche input:checked::after{content:"";width:.9rem;height:.9rem;border-radius:50%;background:var(--champagne)}
 .note{font-size:1rem;color:#DCCDD1;margin-top:.75rem;max-width:34rem}
 .reglage .effet{min-height:5em;margin-top:.5rem;max-width:34rem}
+/* 62/613 : aligne la légende sur le bord gauche du graphique */
+.legende{padding-left:10.1%;margin-top:1.1rem;font-size:1rem;color:#DCCDD1}.legende p+p{margin-top:.5rem}.legende strong{font-weight:600;color:var(--nacre)}
 .courbe{width:100%;height:auto;display:block;overflow:visible}
 .courbe text{font-family:Atkinson,sans-serif;fill:#DCCDD1;font-size:14px}
 .courbe .son{font:400 21px Ysabeau,Optima,sans-serif;fill:var(--nacre);transition:opacity .2s}
@@ -126,8 +128,8 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
         </div>
       </div>
       <div>
-        <svg class="courbe" id="courbe" viewBox="0 0 640 456" role="img" aria-label="Audiogramme simplifié : la courbe descend dans les aigus et les sons de la parole situés au-dessus d’elle cessent d’être perçus."></svg>
-        <p class="note">Les sons placés au-dessus de la courbe ne sont plus perçus. Cette illustration est simplifiée : elle ne remplace pas un examen.</p>
+        <svg class="courbe" id="courbe" viewBox="0 0 613 406" role="img" aria-label="Audiogramme simplifié : la courbe descend dans les aigus et les sons de la parole situés au-dessus d’elle cessent d’être perçus."></svg>
+        <div class="legende"><p><strong>Perte auditive en dB HL :</strong> plus la courbe descend, plus la perte est importante. En haut, la fréquence en Hz, du grave à l’aigu.</p><p>Les sons placés au-dessus de la courbe ne sont plus perçus. Cette illustration est simplifiée : elle ne remplace pas un examen.</p></div>
       </div>
     </div>
   </div>
@@ -231,8 +233,7 @@ const gain=(f,x)=>{const h=seuil(f,x)-5;return Math.min(38,h*.52)};
 /* audiogramme */
 const c=$("courbe"),X=f=>62+Math.log2(f/250)*110,Y=d=>40+d*3.0;
 for(const d of [0,20,40,60,80,100,120]){el(c,"line",{x1:62,x2:612,y1:Y(d),y2:Y(d),stroke:"#6B3A4A"});el(c,"text",{x:50,y:Y(d)+5,"text-anchor":"end"},d)}
-for(const f of F){el(c,"line",{x1:X(f),x2:X(f),y1:Y(0),y2:Y(120),stroke:"#6B3A4A"});el(c,"text",{x:X(f),y:24,"text-anchor":"middle"},f.toLocaleString("fr-FR")+(f==8000?" Hz":""))}
-el(c,"text",{x:62,y:424},"Perte auditive en dB HL :");el(c,"text",{x:62,y:448},"plus la courbe descend, plus la perte est importante");
+for(const f of F){el(c,"line",{x1:X(f),x2:X(f),y1:Y(0),y2:Y(120),stroke:"#6B3A4A"});el(c,"text",{x:X(f),y:24,"text-anchor":f==8000?"end":"middle"},f.toLocaleString("fr-FR"))}
 const nom={u:"u",i:"i",a:"a",e:"è",l:"l",m:"m",r:"r",v:"v",f:"f",s:"s",ch:"ch",k:"k",t:"t"},T={};
 for(const k in Z)T[k]=el(c,"text",{class:"son",x:X(Math.max(250,Z[k][0])),y:Y(Z[k][1])+7,"text-anchor":"middle"},nom[k]);
 const zone=el(c,"path",{fill:"none",stroke:"#DCC7A3","stroke-width":2.5,"stroke-linejoin":"round"}),pts=F.map(()=>el(c,"circle",{r:6,fill:"#34101C",stroke:"#DCC7A3","stroke-width":2}));
@@ -245,7 +246,7 @@ function maj(){const x=+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(ai
  F.forEach((f,n)=>{pts[n].setAttribute("cx",X(f));pts[n].setAttribute("cy",Y(th(f)))});
  const moy=Math.round([500,1000,2000,4000].reduce((s,f)=>s+Math.min(112,seuil(f,x)),0)/4),t=`${nomPerte(moy)} : ${moy} dB HL`;
  $("etat").textContent=t;R.setAttribute("aria-valuetext",t);
- $("effet").textContent=aide?"L’appareil rend audible une partie des sons perdus, rarement tous. Le cerveau doit ensuite réapprendre à s’en servir : c’est le rôle du suivi.":moy<=20?"Toute la phrase est perçue.":moy<=40?"Les sons les plus fins commencent à manquer. On devine le reste.":moy<=70?"La voix est là, mais la phrase demande un effort constant.":"Sans aide, il ne reste que des fragments."}
+ $("effet").textContent=aide&&moy<=20?"Ici, l’audition est normale : une aide auditive n’apporterait rien.":aide?"L’aide auditive redonne une partie des sons perdus, rarement tous. Le cerveau, qui ne les entendait plus, met du temps à s’y réhabituer. Nos rendez-vous de suivi servent à l’accompagner.":moy<=20?"Toute la phrase est perçue.":moy<=40?"Les sons les plus fins commencent à manquer. On devine le reste.":moy<=70?"La voix est là, mais la phrase demande un effort constant.":"Sans aide, il ne reste que des fragments."}
 let vie=0;const stop=()=>{cancelAnimationFrame(vie);vie=0};
 R.addEventListener("input",()=>{stop();maj()});R.addEventListener("pointerdown",stop);A.addEventListener("change",()=>{stop();maj()});
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const but=55;let t0;R.value=0;maj();const pas=t=>{t0??=t+900;const p=Math.max(0,Math.min(1,(t-t0)/2600));R.value=but*(p*p*(3-2*p));maj();if(p<1)vie=requestAnimationFrame(pas)};vie=requestAnimationFrame(pas)}else maj();
